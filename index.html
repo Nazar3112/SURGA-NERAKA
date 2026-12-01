@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buku Catatan Akhirat — Edisi Bercanda</title>
+  <!-- Google Fonts: Cinzel & Plus Jakarta Sans (Elegan/Surgawi), Creepster & Cinzel Decorative (Dramatis/Neraka) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700;800&family=Creepster&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & RESET
+       ========================================================================== */
+    :root {
+      /* Surga Palette */
+      --heaven-bg-1: #FFFDF5;
+      --heaven-bg-2: #E0F2FE;
+      --heaven-gold: #D97706;
+      --heaven-gold-light: #FDE68A;
+      --heaven-gold-glow: rgba(245, 158, 11, 0.35);
+      --heaven-text: #1E293B;
+      --heaven-muted: #475569;
+
+      /* Neraka Palette */
+      --hell-bg-1: #090202;
+      --hell-bg-2: #2A0404;
+      --hell-red: #DC2626;
+      --hell-orange: #F97316;
+      --hell-glow: rgba(220, 38, 38, 0.45);
+      --hell-text: #FEE2E2;
+      --hell-muted: #FCA5A5;
+
+      /* UI & Layout */
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #0F172A;
+      color: #F8FAFC;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* ==========================================================================
+       2. HEADER & HERO SECTION
+       ========================================================================== */
+    .hero-header {
+      position: relative;
+      z-index: 20;
+      background: linear-gradient(135deg, #0F172A 0%, #1E1B4B 48%, #2B0707 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 2rem 1.25rem 1.75rem;
+      text-align: center;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #FDE68A;
+      margin-bottom: 0.9rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-title {
+      font-family: 'Cinzel Decorative', 'Cinzel', serif;
+      font-size: clamp(1.75rem, 4.5vw, 3.1rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 0.6rem;
+      background: linear-gradient(90deg, #FEF08A 0%, #FFFFFF 35%, #FCA5A5 70%, #F97316 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 6px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-subtitle {
+      max-width: 720px;
+      margin: 0 auto 1.5rem;
+      font-size: clamp(0.88rem, 1.8vw, 1rem);
+      color: #CBD5E1;
+      line-height: 1.6;
+    }
+
+    .hero-subtitle strong {
+      color: #FDE68A;
+    }
+
+    /* Controls Bar */
+    .controls-wrapper {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.75rem;
+      width: 100%;
+    }
+
+    /* View Switcher */
+    .view-switcher {
+      display: inline-flex;
+      background: rgba(15, 23, 42, 0.75);
+      padding: 0.35rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      gap: 0.25rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .switch-btn {
+      border: none;
+      background: transparent;
+      color: #CBD5E1;
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .switch-btn:hover {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .switch-btn.active[data-view="dual"] {
+      background: linear-gradient(90deg, #F59E0B, #DC2626);
+      color: #FFFFFF;
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.35);
+    }
+
+    .switch-btn.active[data-view="heaven"] {
+      background: linear-gradient(90deg, #38BDF8, #F59E0B);
+      color: #FFFFFF;
+      box-shadow: 0 4px 16px rgba(56, 189, 248, 0.4);
+    }
+
+    .switch-btn.active[data-view="hell"] {
+      background: linear-gradient(90deg, #991B1B, #EA580C);
+      color: #FFFFFF;
+      box-shadow: 0 4px 16px rgba(220, 38, 38, 0.45);
+    }
+
+    /* Action Buttons */
+    .btn {
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 1.2rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #F59E0B, #D97706);
+      color: #FFFBEB;
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.5);
+    }
+
+    .btn-fate {
+      background: linear-gradient(135deg, #6366F1, #EC4899);
+      color: #FFFFFF;
+      box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+    }
+
+    .btn-fate:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(236, 72, 153, 0.55);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      color: #E2E8F0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+    }
+
+    /* Search Input */
+    .search-box {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: #94A3B8;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.7rem 1rem 0.7rem 2.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(15, 23, 42, 0.7);
+      color: #FFFFFF;
+      font-size: 0.9rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .search-input::placeholder {
+      color: #94A3B8;
+    }
+
+    .search-input:focus {
+      border-color: #FDE68A;
+      box-shadow: 0 0 0 3px rgba(253, 230, 138, 0.2);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    /* ==========================================================================
+       3. DUAL-REALM MAIN CONTAINER
+       ========================================================================== */
+    .realms-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: calc(100vh - 260px);
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .realms-container.view-heaven {
+      grid-template-columns: 1fr;
+    }
+    .realms-container.view-heaven .realm-hell {
+      display: none;
+    }
+
+    .realms-container.view-hell {
+      grid-template-columns: 1fr;
+    }
+    .realms-container.view-hell .realm-heaven {
+      display: none;
+    }
+
+    .realm {
+      position: relative;
+      padding: 2.5rem 1.75rem 3.5rem;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .realm-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .realm-content {
+      position: relative;
+      z-index: 5;
+      max-width: 680px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* ==========================================================================
+       4. SISI SURGA (HEAVEN)
+       ========================================================================== */
+    .realm-heaven {
+      background: radial-gradient(circle at 50% 0%, #FFFFFF 0%, #FFFDF5 35%, #E0F2FE 75%, #BAE6FD 100%);
+      color: var(--heaven-text);
+      border-right: 2px solid rgba(245, 158, 11, 0.35);
+    }
+
+    /* Soft Moving Clouds */
+    .heaven-clouds {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.65;
+      background-image:
+        radial-gradient(ellipse 260px 90px at 15% 18%, rgba(255, 255, 255, 0.95), transparent 70%),
+        radial-gradient(ellipse 320px 110px at 82% 28%, rgba(255, 255, 255, 0.9), transparent 70%),
+        radial-gradient(ellipse 280px 100px at 45% 75%, rgba(255, 255, 255, 0.85), transparent 70%);
+      animation: cloudDrift 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes cloudDrift {
+      0% { transform: translateX(-18px) translateY(0); }
+      100% { transform: translateX(18px) translateY(-10px); }
+    }
+
+    .heaven-halo {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 0.75rem;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(253, 230, 138, 0.9) 0%, rgba(253, 230, 138, 0.25) 55%, transparent 72%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: haloPulse 3.5s ease-in-out infinite;
+    }
+
+    @keyframes haloPulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.55)); }
+      50% { transform: scale(1.07); filter: drop-shadow(0 0 24px rgba(245, 158, 11, 0.85)); }
+    }
+
+    .realm-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .realm-heaven .realm-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      font-weight: 800;
+      color: #B45309;
+      letter-spacing: 0.04em;
+      text-shadow: 0 2px 14px rgba(253, 230, 138, 0.95);
+    }
+
+    .realm-heaven .realm-desc {
+      font-size: 0.92rem;
+      color: #475569;
+      margin-top: 0.35rem;
+    }
+
+    .count-pill {
+      display: inline-block;
+      margin-top: 0.75rem;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .realm-heaven .count-pill {
+      background: rgba(255, 255, 255, 0.85);
+      color: #B45309;
+      border: 1px solid #FCD34D;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.15);
+    }
+
+    /* Heaven Cards */
+    .cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .card-heaven {
+      position: relative;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.35rem;
+      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: var(--transition);
+    }
+
+    .card-heaven:hover {
+      transform: translateY(-4px);
+      border-color: #F59E0B;
+      box-shadow: 0 14px 32px rgba(245, 158, 11, 0.22), 0 0 18px rgba(253, 230, 138, 0.55);
+      background: rgba(255, 255, 255, 0.94);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .card-name {
+      font-size: 1.12rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .card-heaven .card-name {
+      color: #0F172A;
+    }
+
+    .card-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .card-heaven .card-badge {
+      background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+      color: #92400E;
+      border: 1px solid #F59E0B;
+    }
+
+    .card-reason {
+      font-size: 0.92rem;
+      line-height: 1.55;
+      margin-bottom: 0.85rem;
+    }
+
+    .card-heaven .card-reason {
+      color: #334155;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+    }
+
+    .card-heaven .card-meta {
+      color: #B45309;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       5. SISI NERAKA (HELL)
+       ========================================================================== */
+    .realm-hell {
+      background: radial-gradient(circle at 50% 100%, #450A0A 0%, #1F0404 45%, #090202 100%);
+      color: var(--hell-text);
+    }
+
+    /* Glowing Lava Cracks Overlay */
+    .hell-lava-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 20% 85%, rgba(234, 88, 12, 0.22), transparent 45%),
+        radial-gradient(circle at 80% 90%, rgba(220, 38, 38, 0.28), transparent 50%),
+        repeating-linear-gradient(125deg, transparent 0px, transparent 60px, rgba(220, 38, 38, 0.04) 61px, rgba(249, 115, 22, 0.06) 63px, transparent 64px);
+      animation: lavaFlicker 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes lavaFlicker {
+      0% { opacity: 0.75; }
+      50% { opacity: 1; }
+      100% { opacity: 0.82; }
+    }
+
+    .hell-emblem {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 0.75rem;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(220, 38, 38, 0.45) 0%, rgba(153, 27, 27, 0.15) 55%, transparent 72%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: fireFlicker 2.2s ease-in-out infinite;
+    }
+
+    @keyframes fireFlicker {
+      0%, 100% { transform: scale(1) rotate(-1deg); filter: drop-shadow(0 0 12px rgba(220, 38, 38, 0.85)); }
+      50% { transform: scale(1.08) rotate(1deg); filter: drop-shadow(0 0 26px rgba(249, 115, 22, 0.95)); }
+    }
+
+    .realm-hell .realm-title {
+      font-family: 'Creepster', cursive;
+      font-size: clamp(2rem, 3.8vw, 2.75rem);
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: #F97316;
+      text-shadow: 0 0 18px rgba(220, 38, 38, 0.9), 0 4px 10px #000000;
+    }
+
+    .realm-hell .realm-desc {
+      font-size: 0.92rem;
+      color: #FCA5A5;
+      margin-top: 0.25rem;
+    }
+
+    .realm-hell .count-pill {
+      background: rgba(127, 29, 29, 0.45);
+      color: #FED7AA;
+      border: 1px solid rgba(239, 68, 68, 0.55);
+      box-shadow: 0 0 16px rgba(220, 38, 38, 0.3);
+    }
+
+    /* Hell Cards */
+    .card-hell {
+      position: relative;
+      background: rgba(24, 6, 6, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(220, 38, 38, 0.4);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.35rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      transition: var(--transition);
+    }
+
+    .card-hell:hover {
+      border-color: #F97316;
+      box-shadow: 0 0 26px rgba(220, 38, 38, 0.6), inset 0 0 18px rgba(234, 88, 12, 0.2);
+      animation: subtleShake 0.35s ease-in-out;
+    }
+
+    @keyframes subtleShake {
+      0%, 100% { transform: translate(0, -3px); }
+      25% { transform: translate(-2px, -3px); }
+      50% { transform: translate(2px, -3px); }
+      75% { transform: translate(-1px, -3px); }
+    }
+
+    .card-hell .card-name {
+      color: #FEF2F2;
+    }
+
+    .card-hell .card-badge {
+      background: linear-gradient(135deg, #991B1B, #EA580C);
+      color: #FFF7ED;
+      border: 1px solid #F97316;
+      box-shadow: 0 0 10px rgba(234, 88, 12, 0.45);
+    }
+
+    .card-hell .card-reason {
+      color: #FECACA;
+    }
+
+    .card-hell .card-meta {
+      color: #FB923C;
+      font-weight: 600;
+    }
+
+    /* Delete Button on Cards */
+    .btn-delete {
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      padding: 0.3rem 0.6rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .card-heaven .btn-delete {
+      color: #64748B;
+    }
+    .card-heaven .btn-delete:hover {
+      background: #FEE2E2;
+      color: #DC2626;
+    }
+
+    .card-hell .btn-delete {
+      color: #FCA5A5;
+    }
+    .card-hell .btn-delete:hover {
+      background: rgba(220, 38, 38, 0.3);
+      color: #FFFFFF;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+    }
+
+    .realm-heaven .empty-state {
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px dashed #F59E0B;
+      color: #64748B;
+    }
+
+    .realm-hell .empty-state {
+      background: rgba(24, 6, 6, 0.6);
+      border: 1px dashed #DC2626;
+      color: #FCA5A5;
+    }
+
+    /* ==========================================================================
+       6. MODALS (TAMBAH NAMA, TIMBANGAN AMAL, KONFIRMASI RESET)
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 480px;
+      background: #1E293B;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+      color: #F8FAFC;
+      position: relative;
+      transform: translateY(12px);
+      transition: transform 0.25s ease;
+    }
+
+    .modal-overlay.open .modal-box {
+      transform: translateY(0);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .modal-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #FDE68A;
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.08);
+      border: none;
+      color: #CBD5E1;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .modal-close:hover {
+      background: rgba(239, 68, 68, 0.25);
+      color: #FFFFFF;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #CBD5E1;
+      margin-bottom: 0.4rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: #0F172A;
+      color: #FFFFFF;
+      font-size: 0.92rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      border-color: #F59E0B;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 84px;
+    }
+
+    .realm-radio-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .realm-radio-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      background: #0F172A;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    .realm-radio-label input {
+      display: none;
+    }
+
+    .realm-radio-label.selected-heaven {
+      border-color: #F59E0B;
+      background: rgba(245, 158, 11, 0.18);
+      color: #FDE68A;
+    }
+
+    .realm-radio-label.selected-hell {
+      border-color: #DC2626;
+      background: rgba(220, 38, 38, 0.2);
+      color: #FCA5A5;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      margin-top: 1.4rem;
+    }
+
+    /* Timbangan Amal Scanning & Verdict */
+    .fate-stage {
+      text-align: center;
+      padding: 1.25rem 0.5rem;
+    }
+
+    .scale-anim {
+      font-size: 3.5rem;
+      display: inline-block;
+      animation: scaleSwing 0.9s ease-in-out infinite alternate;
+    }
+
+    @keyframes scaleSwing {
+      0% { transform: rotate(-18deg) scale(1); }
+      100% { transform: rotate(18deg) scale(1.1); }
+    }
+
+    .verdict-card {
+      margin-top: 1rem;
+      padding: 1.25rem;
+      border-radius: var(--radius-md);
+      text-align: center;
+    }
+
+    .verdict-card.verdict-heaven {
+      background: linear-gradient(135deg, rgba(254, 243, 199, 0.15), rgba(56, 189, 248, 0.15));
+      border: 1px solid #F59E0B;
+    }
+
+    .verdict-card.verdict-hell {
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.22), rgba(234, 88, 12, 0.15));
+      border: 1px solid #DC2626;
+    }
+
+    .verdict-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 0.4rem;
+    }
+
+    .verdict-heaven .verdict-title { color: #FDE68A; }
+    .verdict-hell .verdict-title { color: #FB923C; }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: #0F172A;
+      color: #F8FAFC;
+      border: 1px solid rgba(253, 230, 138, 0.4);
+      padding: 0.85rem 1.25rem;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      font-size: 0.88rem;
+      font-weight: 600;
+      z-index: 200;
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: var(--transition);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       7. FOOTER
+       ========================================================================== */
+    .site-footer {
+      background: #070B14;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      font-size: 0.84rem;
+      color: #94A3B8;
+      position: relative;
+      z-index: 20;
+    }
+
+    .site-footer strong {
+      color: #E2E8F0;
+    }
+
+    /* ==========================================================================
+       8. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 900px) {
+      .realms-container {
+        grid-template-columns: 1fr;
+      }
+      .realm-heaven {
+        border-right: none;
+        border-bottom: 2px solid rgba(245, 158, 11, 0.4);
+      }
+      .realm {
+        padding: 2rem 1.15rem 2.75rem;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .hero-header {
+        padding: 1.5rem 1rem 1.4rem;
+      }
+      .card-top {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .btn {
+        width: 100%;
+      }
+      .controls-row .btn {
+        flex: 1 1 auto;
+        width: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======================================================================
+       HEADER & HERO
+       ====================================================================== -->
+  <header class="hero-header">
+    <div class="hero-badge">
+      ✨ Edisi Hiburan &amp; Candaan Tongkrongan 🔥
+    </div>
+    <h1 class="hero-title">Buku Catatan Akhirat</h1>
+    <p class="hero-subtitle">
+      <strong>Disclaimer:</strong> Website ini dibuat <strong>100% murni untuk hiburan dan candaan</strong> bersama teman-teman. Tidak bermaksud menyinggung pihak mana pun—hanya catatan fiktif penuh humor!
+    </p>
+
+    <div class="controls-wrapper">
+      <!-- Switcher Tampilan -->
+      <div class="view-switcher" role="tablist" aria-label="Pilih Tampilan Alam">
+        <button class="switch-btn active" data-view="dual" onclick="setView('dual')">
+          ⚖️ Tampilan Berdampingan
+        </button>
+        <button class="switch-btn" data-view="heaven" onclick="setView('heaven')">
+          ☁️ Fokus Surga
+        </button>
+        <button class="switch-btn" data-view="hell" onclick="setView('hell')">
+          🔥 Fokus Neraka
+        </button>
+      </div>
+
+      <!-- Aksi Cepat & Pencarian -->
+      <div class="controls-row">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="searchInput" class="search-input" placeholder="Cari nama teman atau alasan kocak...">
+        </div>
+
+        <button class="btn btn-primary" onclick="openAddModal()">
+          ➕ Tambah Nama
+        </button>
+        <button class="btn btn-fate" onclick="openFateModal()">
+          ⚖️ Cek Nasib Acak
+        </button>
+        <button class="btn btn-ghost" onclick="openResetModal()" title="Kembalikan ke 10 nama awal">
+          🔄 Reset Data
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       DUAL-REALM MAIN CONTENT
+       ====================================================================== -->
+  <main id="realmsContainer" class="realms-container view-dual">
+
+    <!-- SISI SURGA -->
+    <section class="realm realm-heaven" aria-label="Daftar Masuk Surga">
+      <div class="heaven-clouds"></div>
+      <canvas id="heavenCanvas" class="realm-canvas"></canvas>
+
+      <div class="realm-content">
+        <div class="realm-header">
+          <div class="heaven-halo" aria-hidden="true">
+            <!-- SVG Sayap Malaikat & Bintang Suci -->
+            <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+              <path d="M32 10L35.5 20.5L46 24L35.5 27.5L32 38L28.5 27.5L18 24L28.5 20.5L32 10Z" fill="#F59E0B"/>
+              <path d="M24 38C14 38 7 31 6 20C13 22 18 27 21 32C15 31 11 28 9 25C11 33 17 38 25 40" stroke="#D97706" stroke-width="2.5" stroke-linecap="round" fill="rgba(253,230,138,0.45)"/>
+              <path d="M40 38C50 38 57 31 58 20C51 22 46 27 43 32C49 31 53 28 55 25C53 33 47 38 39 40" stroke="#D97706" stroke-width="2.5" stroke-linecap="round" fill="rgba(253,230,138,0.45)"/>
+              <ellipse cx="32" cy="49" rx="14" ry="3.5" stroke="#F59E0B" stroke-width="2.2"/>
+            </svg>
+          </div>
+          <h2 class="realm-title">Gerbang Surga Firdaus</h2>
+          <p class="realm-desc">Daftar orang-orang berhati mulia, sabar, dan penuh pahala jalur VIP.</p>
+          <span id="heavenCount" class="count-pill">5 Jiwa Terpilih</span>
+        </div>
+
+        <div id="heavenList" class="cards-list"></div>
+      </div>
+    </section>
+
+    <!-- SISI NERAKA -->
+    <section class="realm realm-hell" aria-label="Daftar Masuk Neraka">
+      <div class="hell-lava-bg"></div>
+      <canvas id="hellCanvas" class="realm-canvas"></canvas>
+
+      <div class="realm-content">
+        <div class="realm-header">
+          <div class="hell-emblem" aria-hidden="true">
+            <!-- SVG Api & Tanduk -->
+            <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+              <path d="M32 6C32 6 47 18 47 34C47 45 39 54 32 56C25 54 17 45 17 34C17 25 22 18 25 14C24 20 27 23 29 24C28 17 32 6 32 6Z" fill="url(#fireGrad)"/>
+              <path d="M32 28C32 28 39 34 39 42C39 47.5 35.8 51.5 32 53C28.2 51.5 25 47.5 25 42C25 36.5 29 31 32 28Z" fill="#FEF08A"/>
+              <path d="M16 20C10 17 8 11 10 6C13 11 17 14 21 15" stroke="#EF4444" stroke-width="3" stroke-linecap="round"/>
+              <path d="M48 20C54 17 56 11 54 6C51 11 47 14 43 15" stroke="#EF4444" stroke-width="3" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="fireGrad" x1="32" y1="6" x2="32" y2="56" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#F97316"/>
+                  <stop offset="1" stop-color="#B91C1C"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <h2 class="realm-title">Kawah Neraka Jahanam</h2>
+          <p class="realm-desc">Daftar pelaku kejahatan kecil sehari-hari yang bikin naik darah.</p>
+          <span id="hellCount" class="count-pill">5 Jiwa Membara</span>
+        </div>
+
+        <div id="hellList" class="cards-list"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================================
+       FOOTER
+       ====================================================================== -->
+  <footer class="site-footer">
+    <p>
+      <strong>Buku Catatan Akhirat (Edisi Bercanda)</strong> &bull; Dibuat semata-mata untuk hiburan, tawa, dan candaan bersama teman. Data tersimpan otomatis di browser Anda (<code>localStorage</code>).
+    </p>
+  </footer>
+
+  <!-- ======================================================================
+       MODAL 1: TAMBAH NAMA
+       ====================================================================== -->
+  <div id="addModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="addModalTitle" class="modal-title">✍️ Catat Nama Baru</h3>
+        <button class="modal-close" onclick="closeModal('addModal')" aria-label="Tutup">&times;</button>
+      </div>
+
+      <form id="addForm" onsubmit="handleAddSubmit(event)">
+        <div class="form-group">
+          <label class="form-label">Pilih Tujuan Alam</label>
+          <div class="realm-radio-group">
+            <label id="radioHeavenLabel" class="realm-radio-label selected-heaven">
+              <input type="radio" name="realm" value="heaven" checked onchange="updateRadioStyle()">
+              ☁️ Masuk Surga
+            </label>
+            <label id="radioHellLabel" class="realm-radio-label">
+              <input type="radio" name="realm" value="hell" onchange="updateRadioStyle()">
+              🔥 Masuk Neraka
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="inputName" class="form-label">Nama Teman</label>
+          <input type="text" id="inputName" class="form-control" placeholder="Contoh: Andi Pratama" required maxlength="50">
+        </div>
+
+        <div class="form-group">
+          <label for="inputBadge" class="form-label">Julukan / Badge</label>
+          <input type="text" id="inputBadge" class="form-control" placeholder="Contoh: VIP Jalur Cepat / Kerak Lapis 9" required maxlength="32">
+        </div>
+
+        <div class="form-group">
+          <label for="inputReason" class="form-label">Alasan Kocak</label>
+          <textarea id="inputReason" class="form-control" placeholder="Ceritakan pahala atau dosa lucunya di sini..." required maxlength="220"></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" onclick="closeModal('addModal')">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan ke Catatan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 2: TIMBANGAN AMAL (CEK NASIB ACAK)
+       ====================================================================== -->
+  <div id="fateModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="fateModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="fateModalTitle" class="modal-title">⚖️ Timbangan Amal Acak</h3>
+        <button class="modal-close" onclick="closeModal('fateModal')" aria-label="Tutup">&times;</button>
+      </div>
+
+      <div id="fateInputView">
+        <p style="font-size: 0.9rem; color: #CBD5E1; margin-bottom: 1rem; line-height: 1.5;">
+          Masukkan nama temanmu, lalu biarkan <strong>Timbangan Amal</strong> memindai aura dan menentukan nasibnya secara acak!
+        </p>
+        <div class="form-group">
+          <label for="fateNameInput" class="form-label">Nama yang Akan Diuji</label>
+          <input type="text" id="fateNameInput" class="form-control" placeholder="Ketik nama di sini..." maxlength="50">
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" onclick="closeModal('fateModal')">Tutup</button>
+          <button type="button" class="btn btn-fate" onclick="startFateScan()">⚖️ Mulai Timbang!</button>
+        </div>
+      </div>
+
+      <div id="fateLoadingView" class="fate-stage" style="display: none;">
+        <div class="scale-anim">⚖️</div>
+        <p style="margin-top: 0.85rem; font-weight: 700; color: #FDE68A;">Memindai riwayat chat &amp; amal perbuatan...</p>
+        <p id="fateLoadingSub" style="font-size: 0.84rem; color: #94A3B8; margin-top: 0.3rem;">Mengecek apakah sering ghosting grup WA...</p>
+      </div>
+
+      <div id="fateResultView" style="display: none;">
+        <div id="verdictCard" class="verdict-card">
+          <div id="verdictIcon" style="font-size: 2.5rem; margin-bottom: 0.35rem;"></div>
+          <div id="verdictTitle" class="verdict-title"></div>
+          <div id="verdictBadge" style="display: inline-block; padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.76rem; font-weight: 700; background: rgba(255,255,255,0.12); margin-bottom: 0.75rem;"></div>
+          <p id="verdictReason" style="font-size: 0.92rem; line-height: 1.5; color: #F1F5F9;"></p>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" onclick="resetFateModal()">Cek Nama Lain</button>
+          <button type="button" class="btn btn-primary" onclick="saveFateVerdict()">📌 Masukkan ke Daftar!</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 3: KONFIRMASI RESET DATA
+       ====================================================================== -->
+  <div id="resetModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="resetModalTitle" class="modal-title">🔄 Reset ke Data Awal?</h3>
+        <button class="modal-close" onclick="closeModal('resetModal')" aria-label="Tutup">&times;</button>
+      </div>
+      <p style="font-size: 0.92rem; color: #CBD5E1; line-height: 1.55;">
+        Semua nama tambahan yang kamu masukkan akan dihapus dan daftar akan dikembalikan ke 10 nama sampel awal (5 Surga &amp; 5 Neraka). Lanjutkan?
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" onclick="closeModal('resetModal')">Batal</button>
+        <button type="button" class="btn btn-primary" style="background: linear-gradient(135deg, #DC2626, #EA580C);" onclick="confirmResetData()">Ya, Reset Sekarang</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- ======================================================================
+       JAVASCRIPT LOGIC (DATA, STORAGE, INTERACTION, CANVAS PARTICLES)
+       ====================================================================== -->
+  <script>
+    /* ------------------------------------------------------------------------
+       1. INITIAL SAMPLE DATA
+       ------------------------------------------------------------------------ */
+    const STORAGE_KEY = 'buku_catatan_akhirat_v1';
+
+    const DEFAULT_DATA = {
+      heaven: [
+        {
+          id: 'h-1',
+          name: 'Budi Santoso',
+          reason: 'Selalu mematikan lampu kamar mandi orang lain dan tidak pernah skip iklan kreator lokal.',
+          badge: 'VIP Jalur Cepat'
+        },
+        {
+          id: 'h-2',
+          name: 'Siti Aminah',
+          reason: 'Kalau pinjam pulpen atau korek api, selalu dikembalikan keesokan harinya tanpa ditagih.',
+          badge: 'Hati Malaikat'
+        },
+        {
+          id: 'h-3',
+          name: 'Rizky Pratama',
+          reason: "Tidak pernah nge-ghosting grup keluarga dan rajin membalas stiker 'Selamat Pagi' dari om dan tante.",
+          badge: 'Anak Berbakti'
+        },
+        {
+          id: 'h-4',
+          name: 'Dewi Lestari',
+          reason: 'Masak mi instan jam 12 malam tapi tidak pernah memamerkan fotonya di story WhatsApp.',
+          badge: 'Penjaga Iman'
+        },
+        {
+          id: 'h-5',
+          name: 'Hendra Wijaya',
+          reason: 'Selalu menyalakan lampu sein sesuai arah belok dan tidak pernah parkir depan gerbang tetangga.',
+          badge: 'Teladan Nasional'
+        }
+      ],
+      hell: [
+        {
+          id: 'n-1',
+          name: 'Doni Kurniawan',
+          reason: 'Chat penting di grup kerjaan cuma di-read doang selama 3 hari tanpa dibalas.',
+          badge: 'Kerak Lapis 7'
+        },
+        {
+          id: 'n-2',
+          name: 'Rina Marlina',
+          reason: 'Nonton video TikTok volume maksimal di ruang tunggu umum tanpa pakai earphone.',
+          badge: 'Penunggu Kawah'
+        },
+        {
+          id: 'n-3',
+          name: 'Fajar Nugroho',
+          reason: 'Pinjam uang Rp50.000 bilangnya besok diganti, sampai ganti tahun pura-pura lupa.',
+          badge: 'Jalur Ekspres'
+        },
+        {
+          id: 'n-4',
+          name: 'Agus Setiawan',
+          reason: 'Makan gorengan di tongkrongan ambil 4 biji, pas bayar ngakunya cuma makan 1.',
+          badge: 'Bintang Utama Api'
+        },
+        {
+          id: 'n-5',
+          name: 'Putri Handayani',
+          reason: 'Hobi kasih spoiler film yang baru rilis di status WA padahal teman-temannya belum nonton.',
+          badge: 'Dosa Tak Terampuni'
+        }
+      ]
+    };
+
+    /* Bank Alasan Lucu untuk Fitur Timbangan Amal Acak */
+    const RANDOM_HEAVEN_POOL = [
+      { badge: 'VVIP Firdaus', reason: 'Selalu membagikan hotspot Wi-Fi ke teman yang kehabisan kuota tanpa mengeluh.' },
+      { badge: 'Malaikat Tongkrongan', reason: 'Kalau nitip beli makan selalu bayar pas, bahkan sering dilebihin buat parkir.' },
+      { badge: 'Penyejuk Hati', reason: 'Selalu merapikan kursi kafe sebelum pulang dan bilang terima kasih ke kasir.' },
+      { badge: 'Pahala Mengalir', reason: 'Tidak pernah mengirim pesan "P" doang tanpa salam dan langsung to the point.' },
+      { badge: 'Jalur Langit', reason: 'Kalau diajak nongkrong dadakan selalu bilang "OTW" dan beneran sudah di jalan.' }
+    ];
+
+    const RANDOM_HELL_POOL = [
+      { badge: 'Kerak Terdalam', reason: 'Bilang "OTW" di chat padahal baru bangun tidur dan handuknya belum ketemu.' },
+      { badge: 'VIP Kawah Lava', reason: 'Suka pinjam charger HP teman lalu dikembalikan dalam keadaan kabel tertekuk.' },
+      { badge: 'Penghuni Tetap', reason: 'Hobi kirim pesan "P" 15 kali berturut-turut jam 11 malam cuma buat nanya hal sepele.' },
+      { badge: 'Dosa Berat', reason: 'Kalau foto bareng, yang di-upload ke Instagram cuma foto di mana dia sendiri yang cakep.' },
+      { badge: 'Api Abadi', reason: 'Minum es teh manis teman bilangnya "minta dikit dong", tapi disedot sampai tinggal es batu.' }
+    ];
+
+    /* ------------------------------------------------------------------------
+       2. STATE MANAGEMENT & LOCALSTORAGE
+       ------------------------------------------------------------------------ */
+    let appData = loadData();
+    let currentSearch = '';
+    let latestFateVerdict = null;
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.heaven) && Array.isArray(parsed.hell)) {
+            return parsed;
+          }
+        }
+      } catch (err) {
+        console.warn('Gagal membaca localStorage, menggunakan data awal.', err);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (err) {
+        console.warn('Gagal menyimpan ke localStorage.', err);
+      }
+    }
+
+    /* ------------------------------------------------------------------------
+       3. RENDERING FUNCTIONS
+       ------------------------------------------------------------------------ */
+    function escapeHTML(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function renderLists() {
+      const query = currentSearch.trim().toLowerCase();
+
+      const filteredHeaven = appData.heaven.filter(item =>
+        item.name.toLowerCase().includes(query) ||
+        item.reason.toLowerCase().includes(query) ||
+        item.badge.toLowerCase().includes(query)
+      );
+
+      const filteredHell = appData.hell.filter(item =>
+        item.name.toLowerCase().includes(query) ||
+        item.reason.toLowerCase().includes(query) ||
+        item.badge.toLowerCase().includes(query)
+      );
+
+      document.getElementById('heavenCount').textContent = `${filteredHeaven.length} Jiwa Terpilih`;
+      document.getElementById('hellCount').textContent = `${filteredHell.length} Jiwa Membara`;
+
+      const heavenListEl = document.getElementById('heavenList');
+      const hellListEl = document.getElementById('hellList');
+
+      if (filteredHeaven.length === 0) {
+        heavenListEl.innerHTML = `<div class="empty-state">Tidak ada nama yang cocok di daftar Surga.</div>`;
+      } else {
+        heavenListEl.innerHTML = filteredHeaven.map((item, idx) => `
+          <article class="card-heaven">
+            <div class="card-top">
+              <h3 class="card-name">✨ ${escapeHTML(item.name)}</h3>
+              <span class="card-badge">${escapeHTML(item.badge)}</span>
+            </div>
+            <p class="card-reason">"${escapeHTML(item.reason)}"</p>
+            <div class="card-footer">
+              <span class="card-meta">No. Antrean Surga #${idx + 1}</span>
+              <button class="btn-delete" onclick="deleteEntry('heaven', '${item.id}')" title="Hapus dari daftar">
+                🗑️ Hapus
+              </button>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      if (filteredHell.length === 0) {
+        hellListEl.innerHTML = `<div class="empty-state">Tidak ada nama yang cocok di daftar Neraka.</div>`;
+      } else {
+        hellListEl.innerHTML = filteredHell.map((item, idx) => `
+          <article class="card-hell">
+            <div class="card-top">
+              <h3 class="card-name">🔥 ${escapeHTML(item.name)}</h3>
+              <span class="card-badge">${escapeHTML(item.badge)}</span>
+            </div>
+            <p class="card-reason">"${escapeHTML(item.reason)}"</p>
+            <div class="card-footer">
+              <span class="card-meta">Catatan Kawah #${idx + 1}</span>
+              <button class="btn-delete" onclick="deleteEntry('hell', '${item.id}')" title="Hapus dari daftar">
+                🗑️ Hapus
+              </button>
+            </div>
+          </article>
+        `).join('');
+      }
+    }
+
+    function deleteEntry(realm, id) {
+      appData[realm] = appData[realm].filter(item => item.id !== id);
+      saveData();
+      renderLists();
+      showToast('Data berhasil dihapus dari catatan.');
+    }
+
+    /* ------------------------------------------------------------------------
+       4. VIEW SWITCHER & SEARCH
+       ------------------------------------------------------------------------ */
+    function setView(view) {
+      const container = document.getElementById('realmsContainer');
+      container.classList.remove('view-dual', 'view-heaven', 'view-hell');
+      container.classList.add(`view-${view}`);
+
+      document.querySelectorAll('.switch-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === view);
+      });
+
+      // Resize canvas after layout switch
+      setTimeout(resizeAllCanvases, 60);
+    }
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      currentSearch = e.target.value;
+      renderLists();
+    });
+
+    /* ------------------------------------------------------------------------
+       5. MODAL CONTROLS (ADD, FATE, RESET)
+       ------------------------------------------------------------------------ */
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    // Close modal when clicking outside box
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) {
+          overlay.classList.remove('open');
+        }
+      });
+    });
+
+    /* Add Modal */
+    function openAddModal() {
+      document.getElementById('addForm').reset();
+      updateRadioStyle();
+      openModal('addModal');
+      setTimeout(() => document.getElementById('inputName').focus(), 100);
+    }
+
+    function updateRadioStyle() {
+      const selected = document.querySelector('input[name="realm"]:checked').value;
+      document.getElementById('radioHeavenLabel').classList.toggle('selected-heaven', selected === 'heaven');
+      document.getElementById('radioHellLabel').classList.toggle('selected-hell', selected === 'hell');
+    }
+
+    function handleAddSubmit(e) {
+      e.preventDefault();
+      const realm = document.querySelector('input[name="realm"]:checked').value;
+      const name = document.getElementById('inputName').value.trim();
+      const badge = document.getElementById('inputBadge').value.trim();
+      const reason = document.getElementById('inputReason').value.trim();
+
+      if (!name || !badge || !reason) return;
+
+      appData[realm].unshift({
+        id: `${realm[0]}-${Date.now()}`,
+        name,
+        badge,
+        reason
+      });
+
+      saveData();
+      renderLists();
+      closeModal('addModal');
+      showToast(`${name} berhasil dicatat di daftar ${realm === 'heaven' ? 'Surga ✨' : 'Neraka 🔥'}`);
+    }
+
+    /* Fate / Timbangan Amal Modal */
+    function openFateModal() {
+      resetFateModal();
+      openModal('fateModal');
+      setTimeout(() => document.getElementById('fateNameInput').focus(), 100);
+    }
+
+    function resetFateModal() {
+      latestFateVerdict = null;
+      document.getElementById('fateNameInput').value = '';
+      document.getElementById('fateInputView').style.display = 'block';
+      document.getElementById('fateLoadingView').style.display = 'none';
+      document.getElementById('fateResultView').style.display = 'none';
+    }
+
+    function startFateScan() {
+      const name = document.getElementById('fateNameInput').value.trim();
+      if (!name) {
+        showToast('Ketik nama temanmu terlebih dahulu!');
+        document.getElementById('fateNameInput').focus();
+        return;
+      }
+
+      document.getElementById('fateInputView').style.display = 'none';
+      document.getElementById('fateLoadingView').style.display = 'block';
+
+      const loadingTexts = [
+        'Mengecek riwayat utang gorengan...',
+        'Menghitung jumlah chat yang cuma di-read...',
+        'Menimbang kadar kesabaran di jalan raya...'
+      ];
+      let step = 0;
+      const interval = setInterval(() => {
+        step = (step + 1) % loadingTexts.length;
+        document.getElementById('fateLoadingSub').textContent = loadingTexts[step];
+      }, 450);
+
+      setTimeout(() => {
+        clearInterval(interval);
+        const isHeaven = Math.random() >= 0.5;
+        const pool = isHeaven ? RANDOM_HEAVEN_POOL : RANDOM_HELL_POOL;
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+
+        latestFateVerdict = {
+          realm: isHeaven ? 'heaven' : 'hell',
+          name,
+          badge: pick.badge,
+          reason: pick.reason
+        };
+
+        const card = document.getElementById('verdictCard');
+        card.className = `verdict-card ${isHeaven ? 'verdict-heaven' : 'verdict-hell'}`;
+        document.getElementById('verdictIcon').textContent = isHeaven ? '👼✨' : '😈🔥';
+        document.getElementById('verdictTitle').textContent = isHeaven
+          ? `${name} — MASUK SURGA!`
+          : `${name} — MASUK NERAKA!`;
+        document.getElementById('verdictBadge').textContent = `Julukan: ${pick.badge}`;
+        document.getElementById('verdictReason').textContent = `"${pick.reason}"`;
+
+        document.getElementById('fateLoadingView').style.display = 'none';
+        document.getElementById('fateResultView').style.display = 'block';
+      }, 1500);
+    }
+
+    function saveFateVerdict() {
+      if (!latestFateVerdict) return;
+      const { realm, name, badge, reason } = latestFateVerdict;
+      appData[realm].unshift({
+        id: `${realm[0]}-${Date.now()}`,
+        name,
+        badge,
+        reason
+      });
+      saveData();
+      renderLists();
+      closeModal('fateModal');
+      showToast(`${name} resmi masuk daftar ${realm === 'heaven' ? 'Surga ✨' : 'Neraka 🔥'}!`);
+    }
+
+    /* Reset Modal */
+    function openResetModal() {
+      openModal('resetModal');
+    }
+
+    function confirmResetData() {
+      appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      saveData();
+      renderLists();
+      closeModal('resetModal');
+      showToast('Daftar berhasil dikembalikan ke data awal.');
+    }
+
+    /* Toast Helper */
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    /* ------------------------------------------------------------------------
+       6. CANVAS PARTICLE ANIMATIONS (HEAVEN GOLDEN MOTES & HELL EMBERS)
+       ------------------------------------------------------------------------ */
+    const heavenCanvas = document.getElementById('heavenCanvas');
+    const hellCanvas = document.getElementById('hellCanvas');
+    const hCtx = heavenCanvas.getContext('2d');
+    const nCtx = hellCanvas.getContext('2d');
+
+    let heavenParticles = [];
+    let hellParticles = [];
+
+    function resizeCanvas(canvas) {
+      const parent = canvas.parentElement;
+      if (!parent) return;
+      canvas.width = parent.clientWidth;
+      canvas.height = parent.clientHeight;
+    }
+
+    function initParticles() {
+      heavenParticles = Array.from({ length: 36 }, () => ({
+        x: Math.random() * heavenCanvas.width,
+        y: Math.random() * heavenCanvas.height,
+        r: Math.random() * 3.2 + 1.2,
+        vy: -(Math.random() * 0.45 + 0.15),
+        vx: (Math.random() - 0.5) * 0.25,
+        alpha: Math.random() * 0.65 + 0.2
+      }));
+
+      hellParticles = Array.from({ length: 48 }, () => ({
+        x: Math.random() * hellCanvas.width,
+        y: Math.random() * hellCanvas.height,
+        r: Math.random() * 2.8 + 1,
+        vy: -(Math.random() * 1.4 + 0.5),
+        vx: (Math.random() - 0.5) * 0.65,
+        alpha: Math.random() * 0.8 + 0.2,
+        color: Math.random() > 0.4 ? '#F97316' : '#EF4444'
+      }));
+    }
+
+    function resizeAllCanvases() {
+      resizeCanvas(heavenCanvas);
+      resizeCanvas(hellCanvas);
+      initParticles();
+    }
+
+    function animateParticles() {
+      // Animate Heaven Golden Motes
+      if (heavenCanvas.width > 0 && heavenCanvas.height > 0) {
+        hCtx.clearRect(0, 0, heavenCanvas.width, heavenCanvas.height);
+        for (const p of heavenParticles) {
+          p.y += p.vy;
+          p.x += p.vx;
+          if (p.y < -10) {
+            p.y = heavenCanvas.height + 10;
+            p.x = Math.random() * heavenCanvas.width;
+          }
+          hCtx.beginPath();
+          hCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          hCtx.fillStyle = `rgba(245, 158, 11, ${p.alpha})`;
+          hCtx.shadowBlur = 10;
+          hCtx.shadowColor = '#FDE68A';
+          hCtx.fill();
+        }
+      }
+
+      // Animate Hell Fire Embers
+      if (hellCanvas.width > 0 && hellCanvas.height > 0) {
+        nCtx.clearRect(0, 0, hellCanvas.width, hellCanvas.height);
+        for (const p of hellParticles) {
+          p.y += p.vy;
+          p.x += p.vx + Math.sin(p.y * 0.03) * 0.35;
+          if (p.y < -10) {
+            p.y = hellCanvas.height + 10;
+            p.x = Math.random() * hellCanvas.width;
+          }
+          nCtx.beginPath();
+          nCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          nCtx.fillStyle = p.color;
+          nCtx.globalAlpha = p.alpha;
+          nCtx.shadowBlur = 12;
+          nCtx.shadowColor = '#DC2626';
+          nCtx.fill();
+          nCtx.globalAlpha = 1;
+        }
+      }
+
+      requestAnimationFrame(animateParticles);
+    }
+
+    window.addEventListener('resize', resizeAllCanvases);
+
+    // Initialize on load
+    window.onload = function () {
+      renderLists();
+      resizeAllCanvases();
+      animateParticles();
+    };
+  </script>
+</body>
+</html>
